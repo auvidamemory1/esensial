@@ -151,7 +151,7 @@
       --pattern: radial-gradient(rgba(91, 99, 103, 0.22) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(91, 99, 103, 0.22);
-      --floral-filter: saturate(0.15) brightness(1.06);
+      --floral-filter: grayscale(1) contrast(1.06) brightness(1.04);
     }
 
     :root[data-theme="cream"], body[data-theme="cream"] {
@@ -729,6 +729,19 @@
     .bottom-nav a { color: var(--accent-ink); text-decoration: none; text-align: center; font-size: 11px; padding: 8px 2px; }
   </style>
 
+  <script>
+    (function() {
+      try {
+        const qs = new URLSearchParams(location.search);
+        const t = (qs.get("theme") || "").toLowerCase().replace(/\s+/g, "");
+        const valid = new Set(["hijau","pink","coklat","birumuda","birutua","kuning","ungu","abu","merah","cream"]);
+        if (valid.has(t)) {
+          document.documentElement.setAttribute("data-theme", t);
+          document.body && document.body.setAttribute("data-theme", t);
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body data-theme="merah">
   <!-- LOADING (hanya 3 pita bergerak) -->
@@ -796,7 +809,7 @@
             <img class="couple-wreath" src="1001347945.png" alt="Bingkai Bunga" />
           </div>
           <h3 class="script" id="brideName" style="font-size:42px; color:var(--accent);">Mempelai Wanita</h3>
-          <p class="couple-parents" id="brideParents">Putri dari Bapak &amp; Ibu</p>
+          <p class="couple-parents" id="brideParents"></p>
         </div>
 
         <div class="script" style="text-align:center; font-size:40px; color:var(--accent); margin:4px 0 14px;">&amp;</div>
@@ -807,7 +820,7 @@
             <img class="couple-wreath" src="1001347945.png" alt="Bingkai Bunga" />
           </div>
           <h3 class="script" id="groomName" style="font-size:42px; color:var(--accent);">Mempelai Pria</h3>
-          <p class="couple-parents" id="groomParents">Putra dari Bapak &amp; Ibu</p>
+          <p class="couple-parents" id="groomParents"></p>
         </div>
       </div>
     </section>
@@ -1185,14 +1198,21 @@
       e.target.reset();
     });
 
-    function applyRow(r) {
+    function applyRow(r, headers = []) {
+      const findCol = (patterns, fallbackIdx) => {
+        for (let i = 0; i < headers.length; i++) {
+          const h = headers[i];
+          if (patterns.some((p) => h.includes(p)) && (r[i] || "").trim()) return r[i].trim();
+        }
+        return (r[fallbackIdx] || "").trim();
+      };
       const warna = r[5] || "merah";
       const musik = r[6] || "";
       const coverName = r[7] || "Pasangan";
-      const brideFull = r[8] || "Mempelai Wanita";
-      const brideParents = r[9] || "";
-      const groomFull = r[10] || "Mempelai Pria";
-      const groomParents = r[11] || "";
+      const brideFull = findCol(["nama lengkap mempelai wanita", "mempelai wanita"], 8) || "Mempelai Wanita";
+      const brideParents = findCol(["orang tua mempelai wanita", "ortu wanita", "orang tua wanita"], 9);
+      const groomFull = findCol(["nama lengkap mempelai pria", "mempelai pria"], 10) || "Mempelai Pria";
+      const groomParents = findCol(["orang tua mempelai pria", "ortu pria", "orang tua pria"], 11);
       const weddingDate = r[12] || "";
       const akadDetail = r[13] || weddingDate;
       const resepsiDetail = r[14] || weddingDate;
@@ -1271,13 +1291,13 @@
       };
       bridePhoto.src = fotoBride;
       brideName.textContent = brideNameCap;
-      brideParents.textContent = formatParentLine("Putri dari", brideParentsCap) || "Putri dari Keluarga Besar";
-      closeBrideParents.textContent = brideParentsCap || "Keluarga Besar";
+      brideParents.textContent = formatParentLine("Putri dari", brideParentsCap);
+      closeBrideParents.textContent = brideParentsCap;
 
       groomPhoto.src = fotoGroom;
       groomName.textContent = groomNameCap;
-      groomParents.textContent = formatParentLine("Putra dari", groomParentsCap) || "Putra dari Keluarga Besar";
-      closeGroomParents.textContent = groomParentsCap || "Keluarga Besar";
+      groomParents.textContent = formatParentLine("Putra dari", groomParentsCap);
+      closeGroomParents.textContent = groomParentsCap;
 
       // Countdown & Acara
       cdLabel.textContent = weddingDate ? toTitleCase(weddingDate) : "";
@@ -1395,11 +1415,14 @@
       currentKey = "rsvp_" + (wedding || "default");
       loadWishes();
 
-      applyTheme("merah");
+      const qsTheme = (new URLSearchParams(location.search).get("theme") || "").trim();
+      if (qsTheme) applyTheme(qsTheme);
       try {
         const res = await fetch(`${CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
         const csv = await res.text();
-        const rows = parseCSV(csv).slice(1).filter((r) => r.some((c) => c && c.trim()));
+        const parsed = parseCSV(csv);
+        const headers = (parsed[0] || []).map((h) => (h || "").toLowerCase().trim());
+        const rows = parsed.slice(1).filter((r) => r.some((c) => c && c.trim()));
         if (rows.length) {
           let chosen = rows[rows.length - 1];
           if (wedding) {
@@ -1410,7 +1433,7 @@
             });
             if (found) chosen = found;
           }
-          applyRow(chosen);
+          applyRow(chosen, headers);
         }
       } catch (err) {
         console.warn("Gagal memuat spreadsheet:", err);
