@@ -457,10 +457,9 @@
     /* 3 Logo Pita Kecil Menyesuaikan Warna Tema */
     .couple-parents {
       margin-top: 6px;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.55;
-      color: var(--ink);
-      opacity: 0.85;
+      color: var(--muted);
       font-weight: 500;
       display: block;
     }
@@ -739,10 +738,9 @@
         const qs = new URLSearchParams(location.search);
         const t = (qs.get("theme") || "").toLowerCase().replace(/\s+/g, "");
         const valid = new Set(["hijau","pink","coklat","birumuda","birutua","kuning","ungu","abu","merah","cream"]);
-        if (valid.has(t)) {
-          document.documentElement.setAttribute("data-theme", t);
-          document.body && document.body.setAttribute("data-theme", t);
-        }
+        const theme = valid.has(t) ? t : "abu";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.body && document.body.setAttribute("data-theme", theme);
       } catch (_) {}
     })();
   </script>
@@ -1254,7 +1252,6 @@
         }
         return escapeHtml(s);
       }
-      const pairHtml = formatPairName(coverName);
 
       // COVER, HERO, dan PENUTUP memakai foto yang SAMA (fotoCover)
       coverTitle.innerHTML = formatPairName(toTitleCase(coverName));
@@ -1269,8 +1266,6 @@
       closingTitle.innerHTML = formatPairName(toTitleCase(coverName));
 
       // 5 FOTO GALERI BERURUTAN:
-      // 3 foto berjejer di atas = galeri[0], galeri[1], galeri[2]
-      // 2 foto Akad & Resepsi   = galeri[3], galeri[4]
       const g1 = galleryRaw[0] || fotoCover;
       const g2 = galleryRaw[1] || fotoCover;
       const g3 = galleryRaw[2] || fotoCover;
@@ -1295,8 +1290,7 @@
       };
       bridePhoto.src = fotoBride;
       brideName.textContent = brideNameCap;
-      const brideParentText = formatParentLine("Putri dari", brideParentsCap) || "Putri dari Keluarga Besar";
-      brideParents.textContent = brideParentText;
+      brideParents.textContent = formatParentLine("Putri dari", brideParentsCap) || "Putri dari Keluarga Besar";
       brideParents.style.display = "block";
       brideParents.style.opacity = "1";
       brideParents.classList.add("in");
@@ -1304,8 +1298,7 @@
 
       groomPhoto.src = fotoGroom;
       groomName.textContent = groomNameCap;
-      const groomParentText = formatParentLine("Putra dari", groomParentsCap) || "Putra dari Keluarga Besar";
-      groomParents.textContent = groomParentText;
+      groomParents.textContent = formatParentLine("Putra dari", groomParentsCap) || "Putra dari Keluarga Besar";
       groomParents.style.display = "block";
       groomParents.style.opacity = "1";
       groomParents.classList.add("in");
@@ -1353,7 +1346,7 @@
         }
       }
 
-      // Galeri 5 bingkai staggered sesuai referensi (foto menyesuaikan data dari spreadsheet)
+      // Galeri 5 bingkai staggered sesuai referensi
       const galGrid = document.getElementById("galleryGrid");
       const safeG1 = g1 || fotoCover || "";
       const safeG2 = g2 || safeG1;
