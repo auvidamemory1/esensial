@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="abu">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* 10 TEMA WARNA */
+    /* DEFAULT NETRAL (PUTIH) AGAR TIDAK ADA FLASH WARNA LAIN SAAT PERTAMA KALI DIBUKA */
+    :root {
+      --outer-bg: #ffffff;
+      --frame-bg: #ffffff;
+      --card-bg: transparent;
+      --soft-box: #fafafa;
+      --bg: #ffffff; --paper: #ffffff; --card: #f9f9f9;
+      --ink: #333333; --muted: #666666; --line: rgba(0, 0, 0, 0.1);
+      --accent: #777777; --accent-dark: #555555; --accent-soft: rgba(0, 0, 0, 0.08);
+      --accent-ink: #ffffff; --gold: #cccccc; --leaf-main: #888888;
+      --leaf-soft: #bbbbbb; --petal-main: #f5f5f5; --petal-tint: #eaeaea; --page-bg: #ffffff;
+      --pattern: none; --pattern-size: 22px 22px; --radius-card: 18px;
+      --frame-ring: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+      --floral-filter: none;
+    }
+
+    /* 10 TEMA WARNA + FILTER BUNGA YANG DISESUAIKAN PER TEMA */
     :root[data-theme="merah"], body[data-theme="merah"] {
       --outer-bg: linear-gradient(155deg, #f1e5e7 0%, #e6ccd1 52%, #dcb1ba 100%);
       --frame-bg: linear-gradient(180deg, #faf7f8 0%, #f5edef 52%, #f0e2e5 100%);
@@ -22,7 +38,8 @@
       --pattern: radial-gradient(rgba(137, 57, 73, 0.22) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(137, 57, 73, 0.22);
-      --floral-filter: hue-rotate(255deg) saturate(0.85) brightness(1.02);
+      /* Bunga dibuat merah maroon / dusty rose */
+      --floral-filter: sepia(1) hue-rotate(308deg) saturate(2.1) brightness(0.88);
     }
 
     :root[data-theme="hijau"], body[data-theme="hijau"] {
@@ -38,7 +55,8 @@
       --pattern: radial-gradient(rgba(107, 130, 71, 0.1) 1.2px, transparent 1.2px);
       --pattern-size: 24px 24px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(158, 171, 109, 0.35);
-      --floral-filter: none;
+      /* Bunga hijau sage / olive */
+      --floral-filter: sepia(0.85) hue-rotate(42deg) saturate(1.45) brightness(0.92);
     }
 
     :root[data-theme="pink"], body[data-theme="pink"] {
@@ -54,7 +72,8 @@
       --pattern: radial-gradient(circle at 20% 20%, rgba(207, 150, 170, 0.14) 0, transparent 42%);
       --pattern-size: 100% 100%; --radius-card: 22px;
       --frame-ring: inset 0 0 0 1px rgba(207, 150, 170, 0.35);
-      --floral-filter: hue-rotate(240deg) saturate(0.95) brightness(1.08);
+      /* Bunga pink rose (tidak lagi kebiruan/ungu) */
+      --floral-filter: sepia(1) hue-rotate(292deg) saturate(1.9) brightness(1.02);
     }
 
     :root[data-theme="coklat"], body[data-theme="coklat"] {
@@ -70,7 +89,8 @@
       --pattern: radial-gradient(rgba(117, 91, 76, 0.22) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(117, 91, 76, 0.22);
-      --floral-filter: sepia(0.55) hue-rotate(-25deg) saturate(0.75) brightness(1.02);
+      /* Bunga coklat hangat / mocha */
+      --floral-filter: sepia(0.95) hue-rotate(-10deg) saturate(1.1) brightness(0.90);
     }
 
     :root[data-theme="birumuda"], body[data-theme="birumuda"] {
@@ -86,7 +106,8 @@
       --pattern: radial-gradient(circle at 50% 0%, rgba(150, 183, 207, 0.2) 0, transparent 58%);
       --pattern-size: 100% 100%; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(150, 183, 207, 0.34);
-      --floral-filter: grayscale(0.75) sepia(0.65) hue-rotate(170deg) saturate(1.5) brightness(1.03);
+      /* Bunga biru muda / dusty blue */
+      --floral-filter: sepia(1) hue-rotate(172deg) saturate(1.45) brightness(1.0);
     }
 
     :root[data-theme="birutua"], body[data-theme="birutua"] {
@@ -102,7 +123,8 @@
       --pattern: radial-gradient(rgba(57, 81, 137, 0.22) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(57, 81, 137, 0.22);
-      --floral-filter: grayscale(0.8) sepia(0.7) hue-rotate(180deg) saturate(1.6) brightness(0.92);
+      /* Bunga biru tua / navy */
+      --floral-filter: sepia(1) hue-rotate(190deg) saturate(1.9) brightness(0.84);
     }
 
     :root[data-theme="kuning"], body[data-theme="kuning"] {
@@ -118,7 +140,8 @@
       --pattern: radial-gradient(rgba(134, 117, 60, 0.22) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(134, 117, 60, 0.22);
-      --floral-filter: sepia(0.45) hue-rotate(-10deg) saturate(0.95) brightness(1.06);
+      /* Bunga kuning emas */
+      --floral-filter: sepia(1) hue-rotate(10deg) saturate(1.8) brightness(0.96);
     }
 
     :root[data-theme="ungu"], body[data-theme="ungu"] {
@@ -134,10 +157,10 @@
       --pattern: radial-gradient(rgba(122, 72, 112, 0.22) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(122, 72, 112, 0.22);
-      --floral-filter: hue-rotate(205deg) saturate(0.95) brightness(1.02);
+      /* Bunga ungu / lilac */
+      --floral-filter: sepia(1) hue-rotate(258deg) saturate(1.55) brightness(0.95);
     }
 
-    :root,
     :root[data-theme="abu"], body[data-theme="abu"] {
       --outer-bg: linear-gradient(155deg, #eaebec 0%, #d7d9db 52%, #c4c8ca 100%);
       --frame-bg: linear-gradient(180deg, #f8f9f9 0%, #f0f1f2 52%, #e8eaea 100%);
@@ -167,7 +190,8 @@
       --pattern: radial-gradient(rgba(182, 135, 78, 0.14) 1px, transparent 1px);
       --pattern-size: 20px 20px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(217, 188, 146, 0.45);
-      --floral-filter: sepia(0.35) saturate(0.65) brightness(1.14);
+      /* Bunga cream / champagne */
+      --floral-filter: sepia(0.85) hue-rotate(-5deg) saturate(0.9) brightness(1.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -208,10 +232,7 @@
       transition: opacity 0.5s ease, visibility 0.5s ease;
     }
     .loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .loader-bows {
-      gap: 14px;
-      margin: 0;
-    }
+    .loader-bows { gap: 14px; margin: 0; }
     .loader-bows .bow-icon {
       width: 36px;
       height: 26px;
@@ -381,9 +402,7 @@
       animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
       animation-fill-mode: both;
     }
-    .side-right.in {
-      animation-name: zoomInSideRight;
-    }
+    .side-right.in { animation-name: zoomInSideRight; }
 
     /* Strip 3 foto atas */
     .strip-3 {
@@ -547,9 +566,7 @@
       flex-direction: column;
       gap: 14px;
     }
-    .gal-col-right {
-      margin-top: 42px;
-    }
+    .gal-col-right { margin-top: 42px; }
     .gal-frame {
       background: var(--paper);
       border: 2px solid var(--accent);
@@ -568,18 +585,14 @@
       display: block;
       background: var(--card);
     }
-    .gal-frame.gal-right-tall img {
-      height: 184px;
-    }
+    .gal-frame.gal-right-tall img { height: 184px; }
     .gal-frame.gal-landscape {
       width: 112%;
       transform: rotate(-2.2deg);
       margin-top: 2px;
       z-index: 4;
     }
-    .gal-frame.gal-landscape img {
-      height: 122px;
-    }
+    .gal-frame.gal-landscape img { height: 122px; }
 
     .timeline {
       border-left: 2px solid var(--accent);
@@ -613,7 +626,6 @@
       border-radius: var(--radius-card);
       padding: 24px 18px;
     }
-    /* BG Hadir & Tidak Hadir menyesuaikan warna tema */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -737,14 +749,16 @@
         let wedding = (qs.get("wedding") || "").split("=")[0].toLowerCase().replace(/&/g, " dan ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
         const valid = new Set(["hijau","pink","coklat","birumuda","birutua","kuning","ungu","abu","merah","cream"]);
         const saved = wedding ? localStorage.getItem("theme_" + wedding) : "";
-        const chosen = valid.has(t) ? t : (valid.has(saved) ? saved : "abu");
-        document.documentElement.setAttribute("data-theme", chosen);
-        document.body && document.body.setAttribute("data-theme", chosen);
+        if (valid.has(t)) {
+          document.documentElement.setAttribute("data-theme", t);
+        } else if (valid.has(saved)) {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
       } catch (_) {}
     })();
   </script>
 </head>
-<body data-theme="abu">
+<body>
   <!-- LOADING (hanya 3 pita bergerak) -->
   <div class="loader" id="loader">
     <div class="bow-row loader-bows">
@@ -756,7 +770,7 @@
 
   <audio id="bgMusic" src="menikahimu.mp3" preload="auto" autoplay loop playsinline></audio>
 
-  <!-- COVER: Nama Pasangan & Tanggal di atas foto -->
+  <!-- COVER -->
   <div class="cover" id="cover">
     <div class="cover-card">
       <div>
@@ -779,7 +793,6 @@
 
   <!-- ISI -->
   <div class="phone-frame">
-    <!-- 1. Pembuka & 3 Foto Atas (berurutan dari galeri 1, 2, 3) -->
     <header id="sec-hero">
       <div class="inner-card anim" style="text-align:center;">
         <div class="verse-box">
@@ -799,7 +812,6 @@
       </div>
     </header>
 
-    <!-- 2. Mempelai -->
     <section id="sec-couple">
       <div class="inner-card anim">
         <div class="ribbon-banner script">Kedua Mempelai</div>
@@ -826,7 +838,6 @@
       </div>
     </section>
 
-    <!-- 3. Countdown & Akad / Resepsi (memakai foto galeri 4 & 5 berurutan) -->
     <section id="sec-event">
       <div class="inner-card anim">
         <div class="ribbon-banner script">Wedding Date</div>
@@ -866,7 +877,6 @@
       </div>
     </section>
 
-    <!-- 4. Galeri (5 foto berurutan) -->
     <section id="sec-gallery">
       <div class="inner-card anim">
         <div class="ribbon-banner script">Wedding Gallery</div>
@@ -874,7 +884,6 @@
       </div>
     </section>
 
-    <!-- 5. Our Love Story -->
     <section id="sec-story">
       <div class="inner-card anim">
         <div class="ribbon-banner script">Our Love Story</div>
@@ -895,7 +904,6 @@
       </div>
     </section>
 
-    <!-- 6. RSVP & Ucapan (BG Hadir & Tidak Hadir sesuai tema) -->
     <section id="sec-rsvp">
       <div class="rsvp-panel anim">
         <h2 class="script" style="font-size:42px; text-align:center;">RSVP &amp; Ucapan</h2>
@@ -920,7 +928,6 @@
       </div>
     </section>
 
-    <!-- 7. Wedding Gift -->
     <section id="sec-gift">
       <div class="inner-card anim" style="text-align:center;">
         <div class="ribbon-banner script">Wedding Gift</div>
@@ -934,7 +941,6 @@
       </div>
     </section>
 
-    <!-- 8. Penutup (foto disamakan dengan Cover & Hero) -->
     <footer id="sec-closing" style="text-align:center;">
       <div class="inner-card anim">
         <div class="closing-photo"><img id="closingPhoto" src="foto-1.jpg" alt="Foto Penutup" /></div>
@@ -959,13 +965,11 @@
   </nav>
 
   <script>
-    // KONEKSI GOOGLE SPREADSHEET & FORM
     const SHEET_ID = "10exxzCzIQlZ81Y38CiGQVcuccBMutjf-hfyNSjnqCLo";
     const SHEET_NAME = "Jawaban Formulir 1";
     const GFORM_URL = "https://forms.gle/EDS4co6nE1R6KDLC6";
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-    // DAFTAR 15 MUSIK
     const MUSIC_MAP = {
       "menikahimu": "menikahimu.mp3",
       "menua bersama": "menua-bersama.mp3",
@@ -1056,11 +1060,11 @@
 
     function applyTheme(raw, weddingSlug = "") {
       const t = (raw || "").toLowerCase().replace(/\s+/g, "");
-      const theme = VALID_THEMES.has(t) ? t : "abu";
-      document.documentElement.setAttribute("data-theme", theme);
-      document.body.setAttribute("data-theme", theme);
+      if (!VALID_THEMES.has(t)) return;
+      document.documentElement.setAttribute("data-theme", t);
+      document.body.setAttribute("data-theme", t);
       try {
-        if (weddingSlug) localStorage.setItem("theme_" + weddingSlug, theme);
+        if (weddingSlug) localStorage.setItem("theme_" + weddingSlug, t);
         localStorage.removeItem("wedding_theme_preview");
         localStorage.removeItem("wedding_theme");
         localStorage.removeItem("theme");
@@ -1133,7 +1137,6 @@
       `;
     }
 
-    // RSVP & Ucapan (tersimpan di localStorage per wedding slug, tampil maks 5 dulu)
     let currentKey = "rsvp_default";
     let wishes = [];
     let showAllWishes = false;
@@ -1208,7 +1211,7 @@
         }
         return (r[fallbackIdx] || "").trim();
       };
-      const warna = r[5] || "abu";
+      const warna = r[5] || "";
       const musik = r[6] || "";
       const coverName = r[7] || "Pasangan";
       const brideFull = findCol(["nama lengkap mempelai wanita", "mempelai wanita"], 8) || "Mempelai Wanita";
@@ -1236,14 +1239,12 @@
       applyTheme(warna, parseParams().wedding);
       document.title = `The Wedding Of ${coverName}`;
 
-      // Musik
       const musicFile = resolveMusic(musik);
       if (audio.getAttribute("src") !== musicFile) {
         audio.setAttribute("src", musicFile);
         audio.load();
       }
 
-      // Format nama pasangan menjadi: Nama cewe <br> &amp; <br> Nama cowo
       function formatPairName(raw) {
         const s = (raw || "Pasangan").trim();
         const parts = s.split(/\s*(?:&|\bdan\b|\band\b)\s*/i).map((x) => x.trim()).filter(Boolean);
@@ -1253,7 +1254,6 @@
         return escapeHtml(s);
       }
 
-      // COVER, HERO, dan PENUTUP memakai foto yang SAMA (fotoCover)
       coverTitle.innerHTML = formatPairName(toTitleCase(coverName));
       coverDate.textContent = toTitleCase(weddingDate);
       coverPhoto.src = fotoCover;
@@ -1265,9 +1265,6 @@
       closingPhoto.src = fotoCover;
       closingTitle.innerHTML = formatPairName(toTitleCase(coverName));
 
-      // 5 FOTO GALERI BERURUTAN:
-      // 3 foto berjejer di atas = galeri[0], galeri[1], galeri[2]
-      // 2 foto Akad & Resepsi   = galeri[3], galeri[4]
       const g1 = galleryRaw[0] || fotoCover;
       const g2 = galleryRaw[1] || fotoCover;
       const g3 = galleryRaw[2] || fotoCover;
@@ -1280,7 +1277,6 @@
       document.getElementById("akadPhoto").src = g4;
       document.getElementById("resepsiPhoto").src = g5;
 
-      // Mempelai (kapital di awal setiap kata + nama orang tua di bawah nama lengkap)
       const brideNameCap = toTitleCase(brideFull);
       const groomNameCap = toTitleCase(groomFull);
       const brideParentsCap = toTitleCase(brideParents);
@@ -1300,7 +1296,6 @@
       groomParents.textContent = formatParentLine("Putra dari", groomParentsCap);
       closeGroomParents.textContent = groomParentsCap;
 
-      // Countdown & Acara
       cdLabel.textContent = weddingDate ? toTitleCase(weddingDate) : "";
       startCountdown(parseIndoDate(akadDetail || weddingDate));
       function formatDateTimeSplit(str) {
@@ -1314,7 +1309,6 @@
       document.getElementById("akadDetail").innerHTML = formatDateTimeSplit(akadDetail);
       document.getElementById("resepsiDetail").innerHTML = formatDateTimeSplit(resepsiDetail);
 
-      // Logika 1 alamat vs 2 alamat
       const hasSecond = addr2 && norm(addr2) !== norm(addr1);
       const akadAddrEl = document.getElementById("akadAddress");
       const resepsiAddrEl = document.getElementById("resepsiAddress");
@@ -1342,7 +1336,6 @@
         }
       }
 
-      // Galeri 5 bingkai staggered sesuai referensi (foto menyesuaikan data dari spreadsheet)
       const galGrid = document.getElementById("galleryGrid");
       const safeG1 = g1 || fotoCover || "";
       const safeG2 = g2 || safeG1;
@@ -1383,12 +1376,10 @@
         }
       });
 
-      // Love Story
       document.getElementById("story1").textContent = toTitleCase(story1) || "Awal pertemuan yang penuh kehangatan.";
       document.getElementById("story2").textContent = toTitleCase(story2) || "Melangkah bersama dalam suka dan duka.";
       document.getElementById("story3").textContent = toTitleCase(story3) || "Berkomitmen membangun rumah tangga yang penuh kasih.";
 
-      // Wedding Gift
       const bankList = document.getElementById("bankList");
       bankList.innerHTML = renderBankCard(bank1) + renderBankCard(bank2);
       bankList.querySelectorAll(".copyBtn").forEach((b) => {
@@ -1444,7 +1435,6 @@
       }
     }
 
-    // Cover open
     const cover = document.getElementById("cover");
     document.getElementById("openBtn").addEventListener("click", () => {
       cover.classList.add("hide");
@@ -1459,7 +1449,6 @@
       }, 150);
     });
 
-    // Efek geser teks & foto SLOW (5 detik)
     const mediaAndText = document.querySelectorAll(
       ".phone-frame img, .phone-frame h1, .phone-frame h2, .phone-frame h3, " +
       ".phone-frame p, .phone-frame .muted, .phone-frame .couple-parents, .phone-frame .verse-box, " +
