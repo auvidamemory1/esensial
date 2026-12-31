@@ -194,18 +194,23 @@
     }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.65; }
 
-    /* LOADING OVERLAY SESUAI WARNA TEMA */
+    /* LOADING OVERLAY NETRAL / MENGIKUTI TEMA (TANPA FLASH PINK) */
     .loader {
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: var(--outer-bg);
+      background: var(--frame-bg);
+      color: var(--accent);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .loader.theme-pending {
+      background: #f5f5f5;
+      color: #5b6367;
     }
     .loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .loader-bows {
@@ -733,25 +738,46 @@
     (function() {
       try {
         const qs = new URLSearchParams(location.search);
-        const t = (qs.get("theme") || "").toLowerCase().replace(/\s+/g, "");
+        let wedding = (qs.get("wedding") || "").trim();
+        if (wedding.includes("=")) wedding = wedding.split("=")[0].trim();
+        const slug = wedding.toLowerCase().replace(/&/g, " dan ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        const tParam = (qs.get("theme") || "").toLowerCase().replace(/\s+/g, "");
         const valid = new Set(["hijau","pink","coklat","birumuda","birutua","kuning","ungu","abu","merah","cream"]);
-        if (valid.has(t)) {
-          document.documentElement.setAttribute("data-theme", t);
-          document.body && document.body.setAttribute("data-theme", t);
+        let theme = "";
+        if (valid.has(tParam)) {
+          theme = tParam;
+        } else {
+          const cachedBySlug = slug ? localStorage.getItem("wedding_theme_cache_" + slug) : "";
+          const cachedLast = localStorage.getItem("wedding_theme_cache_last") || "";
+          const candidate = (cachedBySlug || cachedLast || "").toLowerCase().replace(/\s+/g, "");
+          if (valid.has(candidate)) theme = candidate;
+        }
+        if (theme) {
+          document.documentElement.setAttribute("data-theme", theme);
+          document.body && document.body.setAttribute("data-theme", theme);
+          window.__resolvedTheme = theme;
         }
       } catch (_) {}
     })();
   </script>
 </head>
 <body data-theme="merah">
-  <!-- LOADING (hanya 3 pita bergerak) -->
-  <div class="loader" id="loader">
+  <!-- LOADING (mengikuti tema / netral tanpa flash pink) -->
+  <div class="loader theme-pending" id="loader">
     <div class="bow-row loader-bows">
       <svg class="bow-icon" viewBox="0 0 64 44" fill="currentColor" aria-hidden="true"><path d="M32 22c-3-8-14-16-22-12-7 4-6 18 2 22 6 3 16-3 20-10zm0 0c3-8 14-16 22-12 7 4 6 18-2 22-6 3-16-3-20-10z" opacity="0.88"/><path d="M27 24L18 42l7-3 5 3 2-18zm10 0l9 18-7-3-5 3-2-18z"/><circle cx="32" cy="22" r="5"/></svg>
       <svg class="bow-icon" viewBox="0 0 64 44" fill="currentColor" aria-hidden="true"><path d="M32 22c-3-8-14-16-22-12-7 4-6 18 2 22 6 3 16-3 20-10zm0 0c3-8 14-16 22-12 7 4 6 18-2 22-6 3-16-3-20-10z" opacity="0.88"/><path d="M27 24L18 42l7-3 5 3 2-18zm10 0l9 18-7-3-5 3-2-18z"/><circle cx="32" cy="22" r="5"/></svg>
       <svg class="bow-icon" viewBox="0 0 64 44" fill="currentColor" aria-hidden="true"><path d="M32 22c-3-8-14-16-22-12-7 4-6 18 2 22 6 3 16-3 20-10zm0 0c3-8 14-16 22-12 7 4 6 18-2 22-6 3-16-3-20-10z" opacity="0.88"/><path d="M27 24L18 42l7-3 5 3 2-18zm10 0l9 18-7-3-5 3-2-18z"/><circle cx="32" cy="22" r="5"/></svg>
     </div>
   </div>
+  <script>
+    (function() {
+      const loaderEl = document.getElementById("loader");
+      if (loaderEl && window.__resolvedTheme) {
+        loaderEl.classList.remove("theme-pending");
+      }
+    })();
+  </script>
 
   <audio id="bgMusic" src="menikahimu.mp3" preload="auto" autoplay loop playsinline></audio>
 
@@ -1053,15 +1079,19 @@
       return new Date(parseInt(dm[3], 10), BULAN[dm[2]], parseInt(dm[1], 10), hh, mm, 0).getTime();
     }
 
-    function applyTheme(raw) {
+    function applyTheme(raw, weddingSlug) {
       const t = (raw || "").toLowerCase().replace(/\s+/g, "");
       const theme = VALID_THEMES.has(t) ? t : "merah";
       document.documentElement.setAttribute("data-theme", theme);
       document.body.setAttribute("data-theme", theme);
+      const loaderEl = document.getElementById("loader");
+      if (loaderEl) loaderEl.classList.remove("theme-pending");
       try {
         localStorage.removeItem("wedding_theme_preview");
         localStorage.removeItem("wedding_theme");
         localStorage.removeItem("theme");
+        if (weddingSlug) localStorage.setItem("wedding_theme_cache_" + weddingSlug, theme);
+        localStorage.setItem("wedding_theme_cache_last", theme);
       } catch (_) {}
     }
 
@@ -1198,7 +1228,7 @@
       e.target.reset();
     });
 
-    function applyRow(r, headers = []) {
+    function applyRow(r, headers = [], weddingSlug = "") {
       const findCol = (patterns, fallbackIdx) => {
         for (let i = 0; i < headers.length; i++) {
           const h = headers[i];
@@ -1231,7 +1261,8 @@
       const bank2 = r[27] || "";
       const giftAddr = (r[28] || "").trim();
 
-      applyTheme(warna);
+      const resolvedSlug = weddingSlug || slugify(coverName);
+      applyTheme(warna, resolvedSlug);
       document.title = `The Wedding Of ${coverName}`;
 
       // Musik
@@ -1416,7 +1447,7 @@
       loadWishes();
 
       const qsTheme = (new URLSearchParams(location.search).get("theme") || "").trim();
-      if (qsTheme) applyTheme(qsTheme);
+      if (qsTheme) applyTheme(qsTheme, wedding);
       try {
         const res = await fetch(`${CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
         const csv = await res.text();
@@ -1433,12 +1464,14 @@
             });
             if (found) chosen = found;
           }
-          applyRow(chosen, headers);
+          applyRow(chosen, headers, wedding);
         }
       } catch (err) {
         console.warn("Gagal memuat spreadsheet:", err);
       } finally {
-        document.getElementById("loader").classList.add("hide");
+        const loaderEl = document.getElementById("loader");
+        loaderEl.classList.remove("theme-pending");
+        loaderEl.classList.add("hide");
         setMusic(true);
       }
     }
