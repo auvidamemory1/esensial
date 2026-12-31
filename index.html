@@ -13,7 +13,7 @@
     :root[data-theme="merah"], body[data-theme="merah"] {
       --outer-bg: linear-gradient(155deg, #f1e5e7 0%, #e6ccd1 52%, #dcb1ba 100%);
       --frame-bg: linear-gradient(180deg, #faf7f8 0%, #f5edef 52%, #f0e2e5 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(249,246,246,0.90) 60%, rgba(243,234,236,0.92) 100%);
+      --card-bg: transparent;
       --soft-box: linear-gradient(145deg, #f5edef 0%, #efdfe2 100%);
       --bg: #f5edef; --paper: #fcfbfc; --card: #f8f4f5;
       --ink: #381a20; --muted: #7c4651; --line: rgba(139, 65, 80, 0.22);
@@ -233,20 +233,20 @@
       justify-content: center;
       align-items: center;
       width: 100%;
-      padding: 12px;
-      background: var(--outer-bg);
+      padding: 0;
+      background: var(--frame-bg);
       transition: opacity 0.7s ease, visibility 0.7s ease;
     }
     .cover.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .cover-card {
       width: 100%;
-      max-width: 430px;
+      max-width: 100%;
       height: 100%;
-      max-height: 840px;
+      max-height: none;
       background: var(--frame-bg);
       border: 1.5px solid var(--line);
-      border-radius: 26px;
+      border-radius: 0;
       padding: 48px 28px 46px;
       display: flex;
       flex-direction: column;
@@ -281,7 +281,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 12%;
+      object-position: center 20%;
     }
 
     .pill-btn {
@@ -310,7 +310,7 @@
     /* ISI dengan background bunga baru (1001347904.jpg) menyesuaikan warna tema */
     .phone-frame {
       width: 100%;
-      max-width: 440px;
+      max-width: 100%;
       min-height: 100vh;
       margin: 0 auto;
       background: var(--frame-bg);
@@ -325,7 +325,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 440px;
+      max-width: 100%;
       height: 100vh;
       background: url("1001347904.jpg") center bottom / cover no-repeat;
       filter: var(--floral-filter);
@@ -344,12 +344,11 @@
     }
 
     .inner-card {
-      background: var(--card-bg);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-card);
-      padding: 22px 18px;
-      box-shadow: 0 10px 26px var(--accent-soft);
-      backdrop-filter: blur(2px);
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 14px 10px;
+      box-shadow: none;
     }
 
     .ribbon-banner {
@@ -408,7 +407,7 @@
       width: 100%;
       height: 118px;
       object-fit: cover;
-      object-position: center 12%;
+      object-position: center 20%;
       border-radius: 10px;
       border: 1px solid var(--gold);
       display: block;
@@ -417,27 +416,27 @@
 
     .hero-photo {
       width: 100%;
-      height: 330px;
+      height: 380px;
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid var(--gold);
       margin-bottom: 14px;
       background: var(--card);
     }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 
     .couple-wrap {
       position: relative;
-      width: 224px;
-      height: 224px;
+      width: 264px;
+      height: 264px;
       margin: 0 auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .couple-frame {
-      width: 176px;
-      height: 176px;
+      width: 184px;
+      height: 184px;
       border-radius: 999px;
       overflow: hidden;
       border: 2.5px solid var(--accent);
@@ -450,14 +449,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 12%;
+      object-position: center 20%;
       display: block;
     }
     .couple-wreath {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
       object-fit: contain;
       pointer-events: none;
       z-index: 2;
@@ -516,9 +515,9 @@
     }
     .event-photo {
       width: 100%;
-      height: 210px;
+      height: 255px;
       object-fit: cover;
-      object-position: center 15%;
+      object-position: center 25%;
       display: block;
       background: var(--card);
     }
@@ -568,7 +567,7 @@
       width: 100%;
       height: 172px;
       object-fit: cover;
-      object-position: center 12%;
+      object-position: center 20%;
       border-radius: 5px;
       display: block;
       background: var(--card);
@@ -690,7 +689,7 @@
       border: 2px solid var(--gold);
       background: var(--card);
     }
-    .closing-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+    .closing-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
     .brand-logo {
       width: 118px;
       height: auto;
@@ -720,7 +719,7 @@
       bottom: 0;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 440px;
+      max-width: 100%;
       height: 58px;
       background: var(--accent);
       color: var(--accent-ink);
@@ -1243,16 +1242,16 @@
       const pairHtml = formatPairName(coverName);
 
       // COVER, HERO, dan PENUTUP memakai foto yang SAMA (fotoCover)
-      coverTitle.innerHTML = pairHtml;
+      coverTitle.innerHTML = formatPairName(toTitleCase(coverName));
       coverDate.textContent = toTitleCase(weddingDate);
       coverPhoto.src = fotoCover;
 
-      heroTitle.innerHTML = pairHtml;
+      heroTitle.innerHTML = formatPairName(toTitleCase(coverName));
       heroDate.textContent = toTitleCase(weddingDate);
       heroPhoto.src = fotoCover;
 
       closingPhoto.src = fotoCover;
-      closingTitle.innerHTML = pairHtml;
+      closingTitle.innerHTML = formatPairName(toTitleCase(coverName));
 
       // 5 FOTO GALERI BERURUTAN:
       // 3 foto berjejer di atas = galeri[0], galeri[1], galeri[2]
@@ -1339,7 +1338,7 @@
           <polygon points="248,84 255,92 248,100 241,92" fill="var(--accent)" />
           <path d="M 176 235 L 194 255" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.72" />
           <path d="M 176 385 L 194 405" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.72" />
-          <path d="M 274 525 L 274 606 L 166 606 L 166 575" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.72" />
+          <path d="M 274 525 L 274 612 L 154 612 L 154 565" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.72" />
           <polygon points="274,598 281,606 274,614 267,606" fill="var(--accent)" />
         </svg>
         <div class="gal-grid-cols">
