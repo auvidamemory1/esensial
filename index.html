@@ -363,19 +363,26 @@
       letter-spacing: 0.5px;
     }
 
-    /* Efek zoom-out fade-in untuk teks & foto */
-    @keyframes zoomOutFadeIn {
-      0%   { opacity: 0; transform: scale(1.12); }
-      100% { opacity: 1; transform: scale(1); }
+    /* Efek zoom-in (kecil ke besar) + geser dari samping slow-motion */
+    @keyframes zoomInSideLeft {
+      0%   { opacity: 0; transform: translate3d(-38px, 0, 0) scale(0.86); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes zoomInSideRight {
+      0%   { opacity: 0; transform: translate3d(38px, 0, 0) scale(0.86); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .anim, .m-enter { opacity: 0; will-change: transform, opacity; }
     .anim.in, .m-enter.in {
       opacity: 1;
-      animation-name: zoomOutFadeIn;
-      animation-duration: 1.6s;
+      animation-name: zoomInSideLeft;
+      animation-duration: 3.8s;
       animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
       animation-fill-mode: both;
+    }
+    .side-right.in {
+      animation-name: zoomInSideRight;
     }
 
     /* Strip 3 foto atas */
@@ -446,6 +453,13 @@
     }
 
     /* 3 Logo Pita Kecil Menyesuaikan Warna Tema */
+    .couple-parents {
+      margin-top: 6px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      font-weight: 500;
+    }
     .bow-row {
       display: flex;
       align-items: center;
@@ -782,7 +796,7 @@
             <img class="couple-wreath" src="1001347945.png" alt="Bingkai Bunga" />
           </div>
           <h3 class="script" id="brideName" style="font-size:42px; color:var(--accent);">Mempelai Wanita</h3>
-          <p class="muted" id="brideParents"></p>
+          <p class="couple-parents" id="brideParents">Putri dari Bapak &amp; Ibu</p>
         </div>
 
         <div class="script" style="text-align:center; font-size:40px; color:var(--accent); margin:4px 0 14px;">&amp;</div>
@@ -793,7 +807,7 @@
             <img class="couple-wreath" src="1001347945.png" alt="Bingkai Bunga" />
           </div>
           <h3 class="script" id="groomName" style="font-size:42px; color:var(--accent);">Mempelai Pria</h3>
-          <p class="muted" id="groomParents"></p>
+          <p class="couple-parents" id="groomParents">Putra dari Bapak &amp; Ibu</p>
         </div>
       </div>
     </section>
@@ -1031,7 +1045,11 @@
       const theme = VALID_THEMES.has(t) ? t : "merah";
       document.documentElement.setAttribute("data-theme", theme);
       document.body.setAttribute("data-theme", theme);
-      try { localStorage.removeItem("wedding_theme_preview"); } catch (_) {}
+      try {
+        localStorage.removeItem("wedding_theme_preview");
+        localStorage.removeItem("wedding_theme");
+        localStorage.removeItem("theme");
+      } catch (_) {}
     }
 
     function resolveMusic(raw) {
@@ -1253,13 +1271,13 @@
       };
       bridePhoto.src = fotoBride;
       brideName.textContent = brideNameCap;
-      brideParents.textContent = formatParentLine("Putri dari", brideParentsCap);
-      closeBrideParents.textContent = brideParentsCap;
+      brideParents.textContent = formatParentLine("Putri dari", brideParentsCap) || "Putri dari Keluarga Besar";
+      closeBrideParents.textContent = brideParentsCap || "Keluarga Besar";
 
       groomPhoto.src = fotoGroom;
       groomName.textContent = groomNameCap;
-      groomParents.textContent = formatParentLine("Putra dari", groomParentsCap);
-      closeGroomParents.textContent = groomParentsCap;
+      groomParents.textContent = formatParentLine("Putra dari", groomParentsCap) || "Putra dari Keluarga Besar";
+      closeGroomParents.textContent = groomParentsCap || "Keluarga Besar";
 
       // Countdown & Acara
       cdLabel.textContent = weddingDate ? toTitleCase(weddingDate) : "";
@@ -1377,8 +1395,9 @@
       currentKey = "rsvp_" + (wedding || "default");
       loadWishes();
 
+      applyTheme("merah");
       try {
-        const res = await fetch(CSV_URL);
+        const res = await fetch(`${CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
         const csv = await res.text();
         const rows = parseCSV(csv).slice(1).filter((r) => r.some((c) => c && c.trim()));
         if (rows.length) {
@@ -1417,18 +1436,17 @@
     });
 
     // Efek geser teks & foto SLOW (5 detik)
-    const dirs = ["from-left", "from-right", "from-top", "from-bottom"];
     const mediaAndText = document.querySelectorAll(
       ".phone-frame img, .phone-frame h1, .phone-frame h2, .phone-frame h3, " +
-      ".phone-frame p, .phone-frame .muted, .phone-frame .verse-box, " +
+      ".phone-frame p, .phone-frame .muted, .phone-frame .couple-parents, .phone-frame .verse-box, " +
       ".phone-frame .ribbon-banner, .phone-frame .timeline-item, .phone-frame .cd-box, " +
       ".phone-frame .event-card, .phone-frame .atm-card, .phone-frame .gift-address, " +
       ".phone-frame .wish-item, .phone-frame .pill-btn, .phone-frame .date-elegant, " +
       ".cover-card .cover-photo, .cover-card h1, .cover-card .muted, .cover-card .pill-btn, .cover-card .date-elegant"
     );
     mediaAndText.forEach((el, idx) => {
-      el.classList.add("m-enter", dirs[idx % dirs.length]);
-      el.style.animationDelay = ((idx % 4) * 0.25) + "s";
+      el.classList.add("m-enter", idx % 2 === 0 ? "side-left" : "side-right");
+      el.style.animationDelay = ((idx % 3) * 0.35) + "s";
     });
 
     const animEls = document.querySelectorAll(".anim, .m-enter");
