@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="merah">
+<html lang="id" data-theme="abu">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -200,6 +200,7 @@
       inset: 0;
       z-index: 120;
       background: var(--outer-bg);
+      color: var(--accent);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -374,6 +375,7 @@
     }
 
     .anim, .m-enter { opacity: 0; will-change: transform, opacity; }
+    .couple-parents.m-enter, .couple-parents.anim { opacity: 1; }
     .anim.in, .m-enter.in {
       opacity: 1;
       animation-name: zoomInSideLeft;
@@ -455,10 +457,12 @@
     /* 3 Logo Pita Kecil Menyesuaikan Warna Tema */
     .couple-parents {
       margin-top: 6px;
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.55;
-      color: var(--muted);
+      color: var(--ink);
+      opacity: 0.85;
       font-weight: 500;
+      display: block;
     }
     .bow-row {
       display: flex;
@@ -743,7 +747,7 @@
     })();
   </script>
 </head>
-<body data-theme="merah">
+<body data-theme="abu">
   <!-- LOADING (hanya 3 pita bergerak) -->
   <div class="loader" id="loader">
     <div class="bow-row loader-bows">
@@ -1055,7 +1059,7 @@
 
     function applyTheme(raw) {
       const t = (raw || "").toLowerCase().replace(/\s+/g, "");
-      const theme = VALID_THEMES.has(t) ? t : "merah";
+      const theme = VALID_THEMES.has(t) ? t : "abu";
       document.documentElement.setAttribute("data-theme", theme);
       document.body.setAttribute("data-theme", theme);
       try {
@@ -1206,7 +1210,7 @@
         }
         return (r[fallbackIdx] || "").trim();
       };
-      const warna = r[5] || "merah";
+      const warna = r[5] || "abu";
       const musik = r[6] || "";
       const coverName = r[7] || "Pasangan";
       const brideFull = findCol(["nama lengkap mempelai wanita", "mempelai wanita"], 8) || "Mempelai Wanita";
@@ -1291,13 +1295,21 @@
       };
       bridePhoto.src = fotoBride;
       brideName.textContent = brideNameCap;
-      brideParents.textContent = formatParentLine("Putri dari", brideParentsCap);
-      closeBrideParents.textContent = brideParentsCap;
+      const brideParentText = formatParentLine("Putri dari", brideParentsCap) || "Putri dari Keluarga Besar";
+      brideParents.textContent = brideParentText;
+      brideParents.style.display = "block";
+      brideParents.style.opacity = "1";
+      brideParents.classList.add("in");
+      closeBrideParents.textContent = brideParentsCap || "Keluarga Besar";
 
       groomPhoto.src = fotoGroom;
       groomName.textContent = groomNameCap;
-      groomParents.textContent = formatParentLine("Putra dari", groomParentsCap);
-      closeGroomParents.textContent = groomParentsCap;
+      const groomParentText = formatParentLine("Putra dari", groomParentsCap) || "Putra dari Keluarga Besar";
+      groomParents.textContent = groomParentText;
+      groomParents.style.display = "block";
+      groomParents.style.opacity = "1";
+      groomParents.classList.add("in");
+      closeGroomParents.textContent = groomParentsCap || "Keluarga Besar";
 
       // Countdown & Acara
       cdLabel.textContent = weddingDate ? toTitleCase(weddingDate) : "";
@@ -1438,6 +1450,7 @@
       } catch (err) {
         console.warn("Gagal memuat spreadsheet:", err);
       } finally {
+        checkVisible();
         document.getElementById("loader").classList.add("hide");
         setMusic(true);
       }
