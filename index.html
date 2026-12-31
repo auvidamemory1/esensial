@@ -1426,6 +1426,20 @@
             if (found) chosen = found;
           }
           applyRow(chosen, headers);
+          // Tunggu sampai foto cover selesai dimuat sebelum menutup loading screen
+          await new Promise((resolve) => {
+            const img = document.getElementById("coverPhoto");
+            if (!img) return resolve();
+            if (img.complete && img.naturalWidth > 0) return resolve();
+            const done = () => {
+              img.removeEventListener("load", done);
+              img.removeEventListener("error", done);
+              resolve();
+            };
+            img.addEventListener("load", done);
+            img.addEventListener("error", done);
+            setTimeout(done, 8000); // batas aman agar tidak stuck jika koneksi lambat
+          });
         }
       } catch (err) {
         console.warn("Gagal memuat spreadsheet:", err);
