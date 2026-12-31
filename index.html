@@ -24,174 +24,165 @@
       --floral-filter: none;
     }
 
-    /* 10 TEMA WARNA + FILTER BUNGA YANG DISESUAIKAN PER TEMA */
+    /* 10 TEMA WARNA (LEBIH SOFT & TIDAK TERLALU CERAH) + FILTER BUNGA */
     :root[data-theme="merah"], body[data-theme="merah"] {
-      --outer-bg: linear-gradient(155deg, #f1e5e7 0%, #e6ccd1 52%, #dcb1ba 100%);
-      --frame-bg: linear-gradient(180deg, #faf7f8 0%, #f5edef 52%, #f0e2e5 100%);
+      --outer-bg: linear-gradient(155deg, #dfd0d3 0%, #cfaeb5 52%, #bc8d97 100%);
+      --frame-bg: linear-gradient(180deg, #ebe0e2 0%, #e1cdd1 52%, #d5b9bf 100%);
       --card-bg: transparent;
-      --soft-box: linear-gradient(145deg, #f5edef 0%, #efdfe2 100%);
-      --bg: #f5edef; --paper: #fcfbfc; --card: #f8f4f5;
-      --ink: #381a20; --muted: #7c4651; --line: rgba(139, 65, 80, 0.22);
-      --accent: #893949; --accent-dark: #622733; --accent-soft: rgba(137, 57, 73, 0.22);
-      --accent-ink: #ffffff; --gold: #bb818d; --leaf-main: #975e69;
-      --leaf-soft: #bf9ca3; --petal-main: #f4ebed; --petal-tint: #e6ccd1; --page-bg: #f0e2e5;
-      --pattern: radial-gradient(rgba(137, 57, 73, 0.22) 1px, transparent 1px);
+      --soft-box: linear-gradient(145deg, #e7d9dc 0%, #dbc5ca 100%);
+      --bg: #e3d3d6; --paper: #f6f0f1; --card: #ede3e5;
+      --ink: #381a20; --muted: #6e3b46; --line: rgba(139, 65, 80, 0.26);
+      --accent: #7f3141; --accent-dark: #5b222e; --accent-soft: rgba(127, 49, 65, 0.24);
+      --accent-ink: #ffffff; --gold: #ad717e; --leaf-main: #8a515d;
+      --leaf-soft: #b38d95; --petal-main: #e8dade; --petal-tint: #d6b6bd; --page-bg: #d5b9bf;
+      --pattern: radial-gradient(rgba(127, 49, 65, 0.24) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(137, 57, 73, 0.22);
-      /* Bunga dibuat merah maroon / dusty rose */
-      --floral-filter: sepia(1) hue-rotate(308deg) saturate(2.1) brightness(0.88);
+      --frame-ring: inset 0 0 0 1px rgba(127, 49, 65, 0.24);
+      --floral-filter: sepia(1) hue-rotate(308deg) saturate(2.0) brightness(0.84);
     }
 
     :root[data-theme="hijau"], body[data-theme="hijau"] {
-      --outer-bg: linear-gradient(155deg, #ecefdc 0%, #d8deb8 52%, #c3cd95 100%);
-      --frame-bg: linear-gradient(180deg, #fbfcf7 0%, #f1f5e6 52%, #e7edd6 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(251,252,247,0.90) 60%, rgba(240,244,229,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #f4f7ea 0%, #e8eed7 100%);
-      --bg: #f4f7ec; --paper: #fdfffb; --card: #f8faf2;
-      --ink: #222910; --muted: #525e33; --line: rgba(92, 110, 44, 0.22);
-      --accent: #5c6e2c; --accent-dark: #3f4c1c; --accent-soft: rgba(92, 110, 44, 0.22);
-      --accent-ink: #fdfffb; --gold: #9eab6d; --leaf-main: #6b8247;
-      --leaf-soft: #a2b584; --petal-main: #f3f7e8; --petal-tint: #d7e2bc; --page-bg: #e7edd6;
-      --pattern: radial-gradient(rgba(107, 130, 71, 0.1) 1.2px, transparent 1.2px);
+      --outer-bg: linear-gradient(155deg, #d7dbc4 0%, #bfc79c 52%, #a6b278 100%);
+      --frame-bg: linear-gradient(180deg, #e6ead6 0%, #d8dfc1 52%, #cad3ab 100%);
+      --card-bg: linear-gradient(165deg, rgba(244,247,235,0.92) 0%, rgba(235,240,221,0.90) 60%, rgba(223,230,204,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #dfe6ca 0%, #d1dab6 100%);
+      --bg: #dce2c7; --paper: #f3f6ea; --card: #e7ecda;
+      --ink: #222910; --muted: #49542b; --line: rgba(92, 110, 44, 0.26);
+      --accent: #506124; --accent-dark: #374317; --accent-soft: rgba(80, 97, 36, 0.24);
+      --accent-ink: #f8faf3; --gold: #8c9a5c; --leaf-main: #5f753d;
+      --leaf-soft: #93a674; --petal-main: #e2e8d2; --petal-tint: #c5d1a6; --page-bg: #cad3ab;
+      --pattern: radial-gradient(rgba(95, 117, 61, 0.14) 1.2px, transparent 1.2px);
       --pattern-size: 24px 24px; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(158, 171, 109, 0.35);
-      /* Bunga hijau sage / olive */
-      --floral-filter: sepia(0.85) hue-rotate(42deg) saturate(1.45) brightness(0.92);
+      --frame-ring: inset 0 0 0 1px rgba(140, 154, 92, 0.4);
+      --floral-filter: sepia(0.85) hue-rotate(42deg) saturate(1.45) brightness(0.86);
     }
 
     :root[data-theme="pink"], body[data-theme="pink"] {
-      --outer-bg: linear-gradient(155deg, #f8e6ec 0%, #eed0da 52%, #e3b8c7 100%);
-      --frame-bg: linear-gradient(180deg, #fff9fb 0%, #faedf1 52%, #f5e1e8 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(255,248,250,0.90) 60%, rgba(250,236,240,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #fdf0f4 0%, #f7e2e9 100%);
-      --bg: #fdf2f6; --paper: #fffdfd; --card: #fcf4f7;
-      --ink: #2f1b22; --muted: #6b4b56; --line: rgba(150, 75, 101, 0.22);
-      --accent: #964b65; --accent-dark: #703349; --accent-soft: rgba(150, 75, 101, 0.22);
-      --accent-ink: #fffdfd; --gold: #cf96aa; --leaf-main: #7e9286;
-      --leaf-soft: #b2c2b8; --petal-main: #fdebf1; --petal-tint: #ecc7d4; --page-bg: #f5e1e8;
-      --pattern: radial-gradient(circle at 20% 20%, rgba(207, 150, 170, 0.14) 0, transparent 42%);
+      --outer-bg: linear-gradient(155deg, #e7d1d9 0%, #d9b5c2 52%, #ca98aa 100%);
+      --frame-bg: linear-gradient(180deg, #f0dee4 0%, #e5cbd4 52%, #dbb8c4 100%);
+      --card-bg: linear-gradient(165deg, rgba(249,240,243,0.92) 0%, rgba(243,229,234,0.90) 60%, rgba(235,216,223,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #ebd6dd 0%, #dfc2cc 100%);
+      --bg: #e7d1d9; --paper: #f8eff2; --card: #f0e1e6;
+      --ink: #2f1b22; --muted: #62414c; --line: rgba(150, 75, 101, 0.26);
+      --accent: #883f58; --accent-dark: #632a3e; --accent-soft: rgba(136, 63, 88, 0.24);
+      --accent-ink: #fdf9fb; --gold: #be8297; --leaf-main: #718579;
+      --leaf-soft: #a2b3a9; --petal-main: #edd9e0; --petal-tint: #dbb1c0; --page-bg: #dbb8c4;
+      --pattern: radial-gradient(circle at 20% 20%, rgba(190, 130, 151, 0.18) 0, transparent 42%);
       --pattern-size: 100% 100%; --radius-card: 22px;
-      --frame-ring: inset 0 0 0 1px rgba(207, 150, 170, 0.35);
-      /* Bunga pink rose (tidak lagi kebiruan/ungu) */
-      --floral-filter: sepia(1) hue-rotate(292deg) saturate(1.9) brightness(1.02);
+      --frame-ring: inset 0 0 0 1px rgba(190, 130, 151, 0.4);
+      --floral-filter: sepia(1) hue-rotate(292deg) saturate(1.85) brightness(0.92);
     }
 
     :root[data-theme="coklat"], body[data-theme="coklat"] {
-      --outer-bg: linear-gradient(155deg, #eeeae7 0%, #e0d7d2 52%, #d2c4bc 100%);
-      --frame-bg: linear-gradient(180deg, #f9f8f8 0%, #f3f0ef 52%, #ede8e6 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(248,247,247,0.90) 60%, rgba(241,238,236,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #f3f0ef 0%, #ebe6e3 100%);
-      --bg: #f3f0ef; --paper: #fcfcfc; --card: #f7f6f5;
-      --ink: #302721; --muted: #6f5d53; --line: rgba(121, 97, 83, 0.22);
-      --accent: #755b4c; --accent-dark: #544136; --accent-soft: rgba(117, 91, 76, 0.22);
-      --accent-ink: #ffffff; --gold: #ad9a8f; --leaf-main: #89776c;
-      --leaf-soft: #b6aba5; --petal-main: #f2efed; --petal-tint: #e0d7d2; --page-bg: #ede8e6;
-      --pattern: radial-gradient(rgba(117, 91, 76, 0.22) 1px, transparent 1px);
+      --outer-bg: linear-gradient(155deg, #dad2cc 0%, #c8bab1 52%, #b5a296 100%);
+      --frame-bg: linear-gradient(180deg, #e7e0db 0%, #dad0c9 52%, #cdbfb6 100%);
+      --card-bg: linear-gradient(165deg, rgba(244,240,237,0.92) 0%, rgba(235,229,224,0.90) 60%, rgba(226,217,211,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #dfd7d1 0%, #d2c6be 100%);
+      --bg: #dcd3cc; --paper: #f3efec; --card: #eae3de;
+      --ink: #302721; --muted: #615046; --line: rgba(121, 97, 83, 0.26);
+      --accent: #684f41; --accent-dark: #49362c; --accent-soft: rgba(104, 79, 65, 0.24);
+      --accent-ink: #ffffff; --gold: #9d897c; --leaf-main: #7b695e;
+      --leaf-soft: #a89c94; --petal-main: #e3dcd7; --petal-tint: #cebfb6; --page-bg: #cdbfb6;
+      --pattern: radial-gradient(rgba(104, 79, 65, 0.24) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(117, 91, 76, 0.22);
-      /* Bunga coklat hangat / mocha */
-      --floral-filter: sepia(0.95) hue-rotate(-10deg) saturate(1.1) brightness(0.90);
+      --frame-ring: inset 0 0 0 1px rgba(104, 79, 65, 0.24);
+      --floral-filter: sepia(0.95) hue-rotate(-10deg) saturate(1.1) brightness(0.84);
     }
 
     :root[data-theme="birumuda"], body[data-theme="birumuda"] {
-      --outer-bg: linear-gradient(155deg, #e5eff6 0%, #d1e2ee 52%, #bdd5e6 100%);
-      --frame-bg: linear-gradient(180deg, #f8fbfe 0%, #ecf4fa 52%, #dfecf6 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(249,252,255,0.90) 60%, rgba(237,245,251,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #edf5fb 0%, #dfecf6 100%);
-      --bg: #eef5fa; --paper: #fcfefe; --card: #f4f9fc;
-      --ink: #1d2933; --muted: #496073; --line: rgba(72, 111, 140, 0.22);
-      --accent: #486f8c; --accent-dark: #325066; --accent-soft: rgba(72, 111, 140, 0.22);
-      --accent-ink: #fcfefe; --gold: #96b7cf; --leaf-main: #6a8d7e;
-      --leaf-soft: #9eb9ad; --petal-main: #edf5fb; --petal-tint: #cce0ef; --page-bg: #dfecf6;
-      --pattern: radial-gradient(circle at 50% 0%, rgba(150, 183, 207, 0.2) 0, transparent 58%);
+      --outer-bg: linear-gradient(155deg, #cedce6 0%, #b4cad9 52%, #9ab7cb 100%);
+      --frame-bg: linear-gradient(180deg, #dde7ef 0%, #cddce7 52%, #bcd0df 100%);
+      --card-bg: linear-gradient(165deg, rgba(238,244,249,0.92) 0%, rgba(227,237,245,0.90) 60%, rgba(213,227,238,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #d5e2ec 0%, #c3d5e3 100%);
+      --bg: #d1dfe9; --paper: #eff5f9; --card: #e3ecf3;
+      --ink: #1d2933; --muted: #3f5567; --line: rgba(72, 111, 140, 0.26);
+      --accent: #3d627d; --accent-dark: #284357; --accent-soft: rgba(61, 98, 125, 0.24);
+      --accent-ink: #f7fafc; --gold: #84a6bf; --leaf-main: #5c7f70;
+      --leaf-soft: #8ea99d; --petal-main: #dce6ee; --petal-tint: #b8cfe0; --page-bg: #bcd0df;
+      --pattern: radial-gradient(circle at 50% 0%, rgba(132, 166, 191, 0.24) 0, transparent 58%);
       --pattern-size: 100% 100%; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(150, 183, 207, 0.34);
-      /* Bunga biru muda / dusty blue */
-      --floral-filter: sepia(1) hue-rotate(172deg) saturate(1.45) brightness(1.0);
+      --frame-ring: inset 0 0 0 1px rgba(132, 166, 191, 0.4);
+      --floral-filter: sepia(1) hue-rotate(172deg) saturate(1.4) brightness(0.90);
     }
 
     :root[data-theme="birutua"], body[data-theme="birutua"] {
-      --outer-bg: linear-gradient(155deg, #e5e8f1 0%, #ccd3e6 52%, #b1bedc 100%);
-      --frame-bg: linear-gradient(180deg, #f7f8fa 0%, #edeff5 52%, #e2e7f0 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(246,247,249,0.90) 60%, rgba(234,237,243,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #edeff5 0%, #dfe4ef 100%);
-      --bg: #edeff5; --paper: #fbfcfc; --card: #f4f5f8;
-      --ink: #1a2338; --muted: #46567c; --line: rgba(65, 87, 139, 0.22);
-      --accent: #395189; --accent-dark: #273962; --accent-soft: rgba(57, 81, 137, 0.22);
-      --accent-ink: #ffffff; --gold: #8193bb; --leaf-main: #5e6f97;
-      --leaf-soft: #9ca7bf; --petal-main: #ebeef4; --petal-tint: #ccd3e6; --page-bg: #e2e7f0;
-      --pattern: radial-gradient(rgba(57, 81, 137, 0.22) 1px, transparent 1px);
+      --outer-bg: linear-gradient(155deg, #cfd5e3 0%, #b3bcd4 52%, #95a4c6 100%);
+      --frame-bg: linear-gradient(180deg, #dde1ea 0%, #ced4e2 52%, #bec6d9 100%);
+      --card-bg: linear-gradient(165deg, rgba(238,240,245,0.92) 0%, rgba(227,231,239,0.90) 60%, rgba(214,220,231,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #d6dce7 0%, #c4cde0 100%);
+      --bg: #d3d9e6; --paper: #eff1f5; --card: #e3e6ee;
+      --ink: #1a2338; --muted: #3d4d72; --line: rgba(65, 87, 139, 0.26);
+      --accent: #31477a; --accent-dark: #203156; --accent-soft: rgba(49, 71, 122, 0.24);
+      --accent-ink: #ffffff; --gold: #7285ad; --leaf-main: #53648a;
+      --leaf-soft: #8d98b2; --petal-main: #dadfe9; --petal-tint: #b8c2d8; --page-bg: #bec6d9;
+      --pattern: radial-gradient(rgba(49, 71, 122, 0.24) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(57, 81, 137, 0.22);
-      /* Bunga biru tua / navy */
-      --floral-filter: sepia(1) hue-rotate(190deg) saturate(1.9) brightness(0.84);
+      --frame-ring: inset 0 0 0 1px rgba(49, 71, 122, 0.24);
+      --floral-filter: sepia(1) hue-rotate(190deg) saturate(1.85) brightness(0.80);
     }
 
     :root[data-theme="kuning"], body[data-theme="kuning"] {
-      --outer-bg: linear-gradient(155deg, #f0eee5 0%, #e5dfcc 52%, #dbd2b3 100%);
-      --frame-bg: linear-gradient(180deg, #faf9f7 0%, #f5f3ed 52%, #f0ede3 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(249,248,246,0.90) 60%, rgba(243,241,234,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #f5f3ed 0%, #eeebdf 100%);
-      --bg: #f5f3ed; --paper: #fcfcfb; --card: #f8f7f4;
-      --ink: #37301b; --muted: #7a6e48; --line: rgba(137, 121, 67, 0.22);
-      --accent: #86753c; --accent-dark: #615429; --accent-soft: rgba(134, 117, 60, 0.22);
-      --accent-ink: #ffffff; --gold: #b9ad83; --leaf-main: #958960;
-      --leaf-soft: #beb69d; --petal-main: #f4f2eb; --petal-tint: #e5dfcc; --page-bg: #f0ede3;
-      --pattern: radial-gradient(rgba(134, 117, 60, 0.22) 1px, transparent 1px);
+      --outer-bg: linear-gradient(155deg, #ddd8c9 0%, #cfc7ae 52%, #c0b592 100%);
+      --frame-bg: linear-gradient(180deg, #e9e5d9 0%, #dfd9c7 52%, #d4ccb4 100%);
+      --card-bg: linear-gradient(165deg, rgba(246,244,237,0.92) 0%, rgba(238,234,222,0.90) 60%, rgba(229,224,209,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #e2ddcd 0%, #d5ceb7 100%);
+      --bg: #dfd9c7; --paper: #f5f3ec; --card: #ece8dc;
+      --ink: #37301b; --muted: #6b5f3c; --line: rgba(137, 121, 67, 0.26);
+      --accent: #776733; --accent-dark: #544821; --accent-soft: rgba(119, 103, 51, 0.24);
+      --accent-ink: #ffffff; --gold: #a89b6e; --leaf-main: #847852;
+      --leaf-soft: #aea589; --petal-main: #e6e1d3; --petal-tint: #d2c9ae; --page-bg: #d4ccb4;
+      --pattern: radial-gradient(rgba(119, 103, 51, 0.24) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(134, 117, 60, 0.22);
-      /* Bunga kuning emas */
-      --floral-filter: sepia(1) hue-rotate(10deg) saturate(1.8) brightness(0.96);
+      --frame-ring: inset 0 0 0 1px rgba(119, 103, 51, 0.24);
+      --floral-filter: sepia(1) hue-rotate(10deg) saturate(1.7) brightness(0.88);
     }
 
     :root[data-theme="ungu"], body[data-theme="ungu"] {
-      --outer-bg: linear-gradient(155deg, #eee7ed 0%, #e1d0de 52%, #d5b9cf 100%);
-      --frame-bg: linear-gradient(180deg, #faf8f9 0%, #f3eff2 52%, #eee5ec 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(248,246,248,0.90) 60%, rgba(241,236,240,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #f4eef3 0%, #ece2ea 100%);
-      --bg: #f3eff2; --paper: #fcfcfc; --card: #f7f5f7;
-      --ink: #321f2e; --muted: #72506b; --line: rgba(126, 78, 116, 0.22);
-      --accent: #7a4870; --accent-dark: #583250; --accent-soft: rgba(122, 72, 112, 0.22);
-      --accent-ink: #ffffff; --gold: #b08ca9; --leaf-main: #8c6885;
-      --leaf-soft: #b8a2b4; --petal-main: #f3edf1; --petal-tint: #e1d0de; --page-bg: #eee5ec;
-      --pattern: radial-gradient(rgba(122, 72, 112, 0.22) 1px, transparent 1px);
+      --outer-bg: linear-gradient(155deg, #dad0d9 0%, #cbb6c8 52%, #bc9db7 100%);
+      --frame-bg: linear-gradient(180deg, #e7dee6 0%, #dcd0da 52%, #d1c0ce 100%);
+      --card-bg: linear-gradient(165deg, rgba(244,239,243,0.92) 0%, rgba(235,227,234,0.90) 60%, rgba(226,215,224,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #dfd4de 0%, #d2c3d0 100%);
+      --bg: #dcd1da; --paper: #f3eff2; --card: #e9e1e8;
+      --ink: #321f2e; --muted: #64445e; --line: rgba(126, 78, 116, 0.26);
+      --accent: #6c3e63; --accent-dark: #4c2945; --accent-soft: rgba(108, 62, 99, 0.24);
+      --accent-ink: #ffffff; --gold: #9f7a98; --leaf-main: #7d5a76;
+      --leaf-soft: #aa92a6; --petal-main: #e3dae2; --petal-tint: #cfbad0; --page-bg: #d1c0ce;
+      --pattern: radial-gradient(rgba(108, 62, 99, 0.24) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(122, 72, 112, 0.22);
-      /* Bunga ungu / lilac */
-      --floral-filter: sepia(1) hue-rotate(258deg) saturate(1.55) brightness(0.95);
+      --frame-ring: inset 0 0 0 1px rgba(108, 62, 99, 0.24);
+      --floral-filter: sepia(1) hue-rotate(258deg) saturate(1.5) brightness(0.88);
     }
 
     :root[data-theme="abu"], body[data-theme="abu"] {
-      --outer-bg: linear-gradient(155deg, #eaebec 0%, #d7d9db 52%, #c4c8ca 100%);
-      --frame-bg: linear-gradient(180deg, #f8f9f9 0%, #f0f1f2 52%, #e8eaea 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(247,247,248,0.90) 60%, rgba(238,239,239,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #f0f1f2 0%, #e6e7e8 100%);
-      --bg: #f0f1f2; --paper: #fcfcfc; --card: #f6f6f6;
-      --ink: #272a2b; --muted: #5d6265; --line: rgba(96, 104, 108, 0.22);
-      --accent: #5b6367; --accent-dark: #404649; --accent-soft: rgba(91, 99, 103, 0.22);
-      --accent-ink: #ffffff; --gold: #9aa0a2; --leaf-main: #767c7f;
-      --leaf-soft: #abaeb0; --petal-main: #eff0f0; --petal-tint: #d7d9db; --page-bg: #e8eaea;
-      --pattern: radial-gradient(rgba(91, 99, 103, 0.22) 1px, transparent 1px);
+      --outer-bg: linear-gradient(155deg, #d3d5d7 0%, #bec1c4 52%, #a8acb0 100%);
+      --frame-bg: linear-gradient(180deg, #e1e3e4 0%, #d4d7d9 52%, #c7cbcd 100%);
+      --card-bg: linear-gradient(165deg, rgba(241,242,243,0.92) 0%, rgba(232,234,235,0.90) 60%, rgba(221,223,225,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #d9dbdd 0%, #cbced0 100%);
+      --bg: #d6d8da; --paper: #f0f1f2; --card: #e4e6e7;
+      --ink: #272a2b; --muted: #505558; --line: rgba(96, 104, 108, 0.26);
+      --accent: #4e565a; --accent-dark: #353b3e; --accent-soft: rgba(78, 86, 90, 0.24);
+      --accent-ink: #ffffff; --gold: #888f92; --leaf-main: #666c6f;
+      --leaf-soft: #9c9fa1; --petal-main: #dcdfe0; --petal-tint: #c3c6c9; --page-bg: #c7cbcd;
+      --pattern: radial-gradient(rgba(78, 86, 90, 0.24) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(91, 99, 103, 0.22);
-      --floral-filter: grayscale(1) contrast(1.06) brightness(1.04);
+      --frame-ring: inset 0 0 0 1px rgba(78, 86, 90, 0.24);
+      --floral-filter: grayscale(1) contrast(1.06) brightness(0.94);
     }
 
     :root[data-theme="cream"], body[data-theme="cream"] {
-      --outer-bg: linear-gradient(155deg, #fbf7f0 0%, #f4ece0 52%, #eadcc8 100%);
-      --frame-bg: linear-gradient(180deg, #fffefb 0%, #fbf7f1 52%, #f6efe4 100%);
-      --card-bg: linear-gradient(165deg, rgba(255,255,255,0.92) 0%, rgba(255,253,249,0.90) 60%, rgba(250,244,234,0.92) 100%);
-      --soft-box: linear-gradient(145deg, #fcf8f2 0%, #f3eae0 100%);
-      --bg: #faf6ef; --paper: #ffffff; --card: #fdfaf5;
-      --ink: #4a3826; --muted: #826a52; --line: rgba(168, 126, 76, 0.22);
-      --accent: #b6874e; --accent-dark: #936835; --accent-soft: rgba(182, 135, 78, 0.22);
-      --accent-ink: #ffffff; --gold: #d9bc92; --leaf-main: #b7a488;
-      --leaf-soft: #d7cab6; --petal-main: #fffaf2; --petal-tint: #f2e5d2; --page-bg: #f6efe4;
-      --pattern: radial-gradient(rgba(182, 135, 78, 0.14) 1px, transparent 1px);
+      --outer-bg: linear-gradient(155deg, #e7ded0 0%, #dbccb7 52%, #cdb79a 100%);
+      --frame-bg: linear-gradient(180deg, #efe8dc 0%, #e6dbca 52%, #dbccb5 100%);
+      --card-bg: linear-gradient(165deg, rgba(248,244,237,0.92) 0%, rgba(241,234,223,0.90) 60%, rgba(232,222,207,0.92) 100%);
+      --soft-box: linear-gradient(145deg, #e9e0d2 0%, #dccfb9 100%);
+      --bg: #e6dccb; --paper: #f7f3ec; --card: #efe8dd;
+      --ink: #423120; --muted: #6e5741; --line: rgba(168, 126, 76, 0.26);
+      --accent: #9e733f; --accent-dark: #7a572c; --accent-soft: rgba(158, 115, 63, 0.24);
+      --accent-ink: #ffffff; --gold: #c6a578; --leaf-main: #a38f73;
+      --leaf-soft: #c5b6a0; --petal-main: #ede5d8; --petal-tint: #ddccb2; --page-bg: #dbccb5;
+      --pattern: radial-gradient(rgba(158, 115, 63, 0.16) 1px, transparent 1px);
       --pattern-size: 20px 20px; --radius-card: 18px;
-      --frame-ring: inset 0 0 0 1px rgba(217, 188, 146, 0.45);
-      /* Bunga cream / champagne */
-      --floral-filter: sepia(0.85) hue-rotate(-5deg) saturate(0.9) brightness(1.06);
+      --frame-ring: inset 0 0 0 1px rgba(198, 165, 120, 0.45);
+      --floral-filter: sepia(0.85) hue-rotate(-5deg) saturate(0.9) brightness(0.95);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1288,12 +1279,12 @@
       };
       bridePhoto.src = fotoBride;
       brideName.textContent = brideNameCap;
-      brideParents.textContent = formatParentLine("Putri dari", brideParentsCap);
+      document.getElementById("brideParents").textContent = formatParentLine("Putri dari", brideParentsCap);
       closeBrideParents.textContent = brideParentsCap;
 
       groomPhoto.src = fotoGroom;
       groomName.textContent = groomNameCap;
-      groomParents.textContent = formatParentLine("Putra dari", groomParentsCap);
+      document.getElementById("groomParents").textContent = formatParentLine("Putra dari", groomParentsCap);
       closeGroomParents.textContent = groomParentsCap;
 
       cdLabel.textContent = weddingDate ? toTitleCase(weddingDate) : "";
