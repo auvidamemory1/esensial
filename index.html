@@ -1274,7 +1274,7 @@
       const groomParentsCap = toTitleCase(groomParents);
       const formatParentLine = (prefix, raw) => {
         if (!raw) return "";
-        if (/^(putri|putra|bpk\.?|bapak|ibu)\b/i.test(raw)) return raw;
+        if (/^(putri|putra)\s+dari\b/i.test(raw)) return raw;
         return `${prefix} ${raw}`;
       };
       bridePhoto.src = fotoBride;
